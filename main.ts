@@ -1,14 +1,15 @@
 import*as f from'fs'
 const E=process.env,I=E.MAKEFUN_INPUT_DIR??'/input',O=E.MAKEFUN_OUTPUT_DIR??'/output'
 const TOTAL=4e5,IT=1,EVERY=5,CL=x=>x<.02?.02:x>.98?.98:x
+const FL=n=>new Float64Array(n),U8=n=>new Uint8Array(n),I3=n=>new Int32Array(n)
 const SOLVE=(W,H,R,C,BUD,DMP)=>{
 let S=W+H,N=W>H?W:H,M=(N>>1)+2,w1=(N+1)*(M+1),wk=0,IX=[],BK=[]
-for(let l=0;l<S;l++){let n=l<H?W:H,a=new Int32Array(n)
+for(let l=0;l<S;l++){let n=l<H?W:H,a=I3(n)
 for(let i=0;i<n;i++)a[i]=l<H?l*W+i:l-H+i*W
 IX.push(a);BK.push(l<H?R[l]:C[l-H])}
-let F=new Uint8Array(w1),RN=new Int32Array(N+2),EM=new Uint8Array(N+2),MK=new Uint8Array(N),PB=new Uint8Array(N),ST=new Int32Array(w1),IQ=new Uint8Array(S)
-let BW=new Float64Array(w1),FW=new Float64Array(w1),DF=new Float64Array(N+2),SE=new Float64Array(N+2),PP=new Float64Array(N+2),OU=new Float64Array(N)
-let G1=W*H,MR=new Float64Array(G1),MC=new Float64Array(G1),WF=new Float64Array(G1),BE=new Float64Array(G1)
+let F=U8(w1),RN=I3(N+2),EM=U8(N+2),MK=U8(N),PB=U8(N),ST=I3(w1),IQ=U8(S)
+let BW=FL(w1),FW=FL(w1),DF=FL(N+2),SE=FL(N+2),PP=FL(N+2),OU=FL(N)
+let G1=W*H,MR=FL(G1),MC=FL(G1),WF=FL(G1),BE=FL(G1)
 const PRE=(g,ix,n)=>{RN[n]=0;EM[n]=1
 for(let i=n-1;i>=0;i--){let v=g[ix[i]]
 RN[i]=v&2?RN[i+1]+1:0
@@ -124,7 +125,7 @@ let q=GO(h,s2)
 if(q)return q
 if(wk>BUD)return 0}
 return 0}
-let r=GO(new Uint8Array(G1).fill(3),[...Array(S).keys()])
+let r=GO(U8(G1).fill(3),[...Array(S).keys()])
 return{g:r,used:wk}}
 let ids=f.readdirSync(I).sort(),left=TOTAL
 for(let k=0;k<ids.length;k++){let id=ids[k]
