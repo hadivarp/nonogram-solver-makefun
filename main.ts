@@ -1,5 +1,5 @@
 import*as f from'fs'
-const E=process.env,I=E.MAKEFUN_INPUT_DIR??'/input',O=E.MAKEFUN_OUTPUT_DIR??'/output'
+const{MAKEFUN_INPUT_DIR:I='/input',MAKEFUN_OUTPUT_DIR:O='/output'}=process.env
 const TOTAL=4e5,IT=1,EVERY=5,CL=x=>x<.02?.02:x>.98?.98:x
 const FL=n=>new Float64Array(n),U8=n=>new Uint8Array(n),I3=n=>new Int32Array(n)
 const SOLVE=(W,H,R,C,BUD,DMP)=>{
@@ -62,6 +62,7 @@ const MARG=(g,ix,b)=>{
 let n=ix.length,m=b.length,w=m+1
 wk++
 PRE(g,ix,n)
+let TL=(e,j)=>e==n?(j+1==m?1:0):(g[ix[e]]&1?(1-WF[ix[e]])*BW[(e+1)*w+j+1]:0)
 SE[n]=1;PP[n]=1
 for(let i=n-1;i>=0;i--){let p=WF[ix[i]]
 SE[i]=(1-p)*SE[i+1];PP[i]=p*PP[i+1]}
@@ -70,7 +71,7 @@ if(j==m)r=EM[i]?SE[i]:0
 else if(i<n){if(g[ix[i]]&1)r+=(1-WF[ix[i]])*BW[(i+1)*w+j]
 let e=i+b[j]
 if(e<=n&&RN[i]>=b[j]){let bw=PP[i]/PP[e]
-r+=bw*(e==n?(j+1==m?1:0):(g[ix[e]]&1?(1-WF[ix[e]])*BW[(e+1)*w+j+1]:0))}}
+r+=bw*TL(e,j)}}
 BW[i*w+j]=r}
 let T=BW[0]
 if(!T)return 0
@@ -85,7 +86,7 @@ DF.fill(0,0,n+2)
 for(let j=0;j<m;j++)for(let s=0;s+b[j]<=n;s++){let L=FW[s*w+j]
 if(!L||RN[s]<b[j])continue
 let e=s+b[j],bw=PP[s]/PP[e]
-let Rt=e==n?(j+1==m?1:0):(g[ix[e]]&1?(1-WF[ix[e]])*BW[(e+1)*w+j+1]:0)
+let Rt=TL(e,j)
 if(!Rt)continue
 DF[s]+=L*bw*Rt;DF[e]-=L*bw*Rt}
 let a=0
@@ -104,7 +105,7 @@ if(!MARG(g,ix,BK[l]))return 0
 for(let k=0;k<n;k++){let i=ix[k],p=OU[k],pi=WF[i]
 let x=p/pi,y=(1-p)/(1-pi),s=x+y
 upd[i]=DMP*(s>0?CL(x/s):.5)+(1-DMP)*upd[i]}}}
-for(let i=0;i<G1;i++){let a=CL(MR[i])*CL(MC[i]),b=(1-CL(MR[i]))*(1-CL(MC[i]))
+for(let i=0;i<G1;i++){let x=CL(MR[i]),y=CL(MC[i]),a=x*y,b=(1-x)*(1-y)
 BE[i]=a/(a+b)}
 return 1}
 const GO=(g,sd)=>{
@@ -130,9 +131,7 @@ return{g:r,used:wk}}
 let ids=f.readdirSync(I).sort(),left=TOTAL
 for(let k=0;k<ids.length;k++){let id=ids[k]
 let L=f.readFileSync(I+'/'+id+'/puzzle.txt','utf8').split('\n'),[W,H]=L[0].split(' ').map(Number)
-let nm=s=>s.split(' ').map(Number).filter(x=>x>0),R=[],C=[]
-for(let i=0;i<H;i++)R.push(nm(L[1+i]))
-for(let i=0;i<W;i++)C.push(nm(L[1+H+i]))
+let nm=s=>s.split(' ').map(Number).filter(x=>x>0),R=L.slice(1,1+H).map(nm),C=L.slice(1+H,1+H+W).map(nm)
 let bud=Math.floor(left/(ids.length-k)*1.6)
 if(bud>left)bud=left
 let o=SOLVE(W,H,R,C,Math.floor(bud/2),.3),g=o.g,used=o.used
