@@ -57,9 +57,6 @@ if(!r)return 0
 if(r==2)for(let t=0;t<n;t++)if(g[ix[t]]!=PB[t]){let o=l<H?H+t:t
 if(!IQ[o])IQ[o]=1,Q.push(o)}}
 return 1}
-// Weighted count of a line's arrangements: every cell carries a prior from the perpendicular
-// direction. Weight products ignore the mask (feasibility is gated by EM/RN) so one fixed cell
-// cannot zero every product through them. Writes P(filled) into OU.
 const MARG=(g,ix,b)=>{
 let n=ix.length,m=b.length,w=m+1
 wk++
@@ -93,7 +90,6 @@ DF[s]+=L*bw*Rt;DF[e]-=L*bw*Rt}
 let a=0
 for(let i=0;i<n;i++){a+=DF[i];OU[i]=a/T}
 return T}
-// Loopy belief propagation over the line constraints, warm started across search nodes.
 let warm=0,nd=0
 const BP=g=>{
 if(!warm){MR.fill(.5);MC.fill(.5);warm=1}
@@ -136,7 +132,6 @@ let L=f.readFileSync(I+'/'+id+'/puzzle.txt','utf8').split('\n'),[W,H]=L[0].split
 let nm=s=>s.split(' ').map(Number).filter(x=>x>0),R=[],C=[]
 for(let i=0;i<H;i++)R.push(nm(L[1+i]))
 for(let i=0;i<W;i++)C.push(nm(L[1+H+i]))
-// Share the one wall across the set: unused work rolls over to the puzzles still to come.
 let bud=Math.floor(left/(ids.length-k)*1.6)
 if(bud>left)bud=left
 let o=SOLVE(W,H,R,C,Math.floor(bud/2),.3),g=o.g,used=o.used
