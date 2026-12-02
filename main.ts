@@ -1,6 +1,6 @@
 import*as f from'fs'
 const E=process.env,I=E.MAKEFUN_INPUT_DIR??'/input',O=E.MAKEFUN_OUTPUT_DIR??'/output'
-const TOTAL=4e5,IT=1,CL=x=>x<.02?.02:x>.98?.98:x
+const TOTAL=4e5,IT=1,EVERY=5,CL=x=>x<.02?.02:x>.98?.98:x
 const SOLVE=(W,H,R,C,BUD,DMP)=>{
 let S=W+H,N=W>H?W:H,M=(N>>1)+2,w1=(N+1)*(M+1),wk=0,IX=[],BK=[]
 for(let l=0;l<S;l++){let n=l<H?W:H,a=new Int32Array(n)
@@ -94,7 +94,7 @@ let a=0
 for(let i=0;i<n;i++){a+=DF[i];OU[i]=a/T}
 return T}
 // Loopy belief propagation over the line constraints, warm started across search nodes.
-let warm=0
+let warm=0,nd=0
 const BP=g=>{
 if(!warm){MR.fill(.5);MC.fill(.5);warm=1}
 for(let it=0;it<IT;it++)for(let ps=0;ps<2;ps++){
@@ -114,7 +114,8 @@ let c=-1
 for(let i=0;i<G1;i++)if(g[i]==3){c=i;break}
 if(c<0)return g
 let bv=2
-if(BP(g)){let bs=-1
+let fresh=nd++%EVERY?1:BP(g)
+if(fresh){let bs=-1
 for(let i=0;i<G1;i++){if(g[i]!=3)continue
 let p=BE[i],d=p<.5?.5-p:p-.5
 if(d>bs)bs=d,c=i,bv=p<.5?1:2}}
