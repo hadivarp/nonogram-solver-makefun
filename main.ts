@@ -1,6 +1,6 @@
 import*as f from'fs'
 const E=process.env,I=E.MAKEFUN_INPUT_DIR??'/input',O=E.MAKEFUN_OUTPUT_DIR??'/output'
-const TOTAL=6e5,IT=1,CL=x=>x<.02?.02:x>.98?.98:x
+const TOTAL=4e5,IT=1,CL=x=>x<.02?.02:x>.98?.98:x
 const SOLVE=(W,H,R,C,BUD,DMP)=>{
 let S=W+H,N=W>H?W:H,M=(N>>1)+2,w1=(N+1)*(M+1),wk=0,IX=[],BK=[]
 for(let l=0;l<S;l++){let n=l<H?W:H,a=new Int32Array(n)
