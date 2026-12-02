@@ -100,7 +100,9 @@ if(!warm){MR.fill(.5);MC.fill(.5);warm=1}
 for(let it=0;it<IT;it++)for(let ps=0;ps<2;ps++){
 let inc=ps?MR:MC,upd=ps?MC:MR
 for(let i=0;i<G1;i++)WF[i]=CL(inc[i])
-for(let l=ps?H:0;l<(ps?S:H);l++){let ix=IX[l],n=ix.length
+for(let l=ps?H:0;l<(ps?S:H);l++){let ix=IX[l],n=ix.length,u=0
+for(let t=0;t<n;t++)if(g[ix[t]]==3){u=1;break}
+if(!u)continue
 if(!MARG(g,ix,BK[l]))return 0
 for(let k=0;k<n;k++){let i=ix[k],p=OU[k],pi=WF[i]
 let x=p/pi,y=(1-p)/(1-pi),s=x+y
